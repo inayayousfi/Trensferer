@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Trensferer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 46rem;
+        padding: 2rem 1.5rem 4rem;
+      }
+      h1 {
+        margin-bottom: 0.25rem;
+      }
+      h2 {
+        margin-top: 2.5rem;
+      }
+      p.lede {
+        margin-top: 0;
+        opacity: 0.75;
+      }
+      button {
+        font: inherit;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid currentColor;
+        background: transparent;
+        cursor: pointer;
+      }
+      button.primary {
+        background: AccentColor;
+        border-color: AccentColor;
+        color: AccentColorText;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      input[type="file"] {
+        font: inherit;
+      }
+      pre,
+      code {
+        font-family: ui-monospace, monospace;
+      }
+      pre {
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: color-mix(in srgb, currentColor 8%, transparent);
+        overflow: auto;
+      }
+      .error {
+        color: #c0392b;
+        white-space: pre-wrap;
+      }
+      .done {
+        color: #2e7d32;
+      }
+      .rows {
+        display: grid;
+        grid-template-columns: 2rem 1fr;
+        gap: 0.25rem 0.75rem;
+        margin: 0.75rem 0;
+      }
+      .rows > span.index {
+        opacity: 0.6;
+      }
+      .muted {
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Trensferer</h1>
+    <p class="lede">
+      One file holds the open tabs of this browser: their windows, their order, the
+      pinned ones and the groups. The same file opens them again here, in another
+      Chromium browser or on another computer.
+    </p>
+
+    <h2>Export</h2>
+    <p>Writes every window and every tab of this browser into one file.</p>
+    <p><button id="export" class="primary">Write the file</button></p>
+    <p id="export-report" class="muted"></p>
+
+    <h2>Restore</h2>
+    <p>
+      Reads a file and opens its windows, tabs, pinned tabs and groups. The tabs of
+      this browser stay as they are.
+    </p>
+    <p><input id="file" type="file" accept="application/json,.json" /></p>
+    <div id="preview"></div>
+    <p><button id="restore" disabled>Restore these tabs</button></p>
+    <p id="restore-report"></p>
+    <p class="error" id="error" hidden></p>
+
+    <script type="module" src="page.js"></script>
+  </body>
+</html>

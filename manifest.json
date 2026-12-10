@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Trensferer",
+  "version": "0.1.0",
+  "description": "Carries the open tabs of a Chromium browser to another browser or computer, keeping their order, their pinned state and their groups.",
+  "permissions": ["tabs", "tabGroups"],
+  "action": {
+    "default_title": "Trensferer"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  }
+}
